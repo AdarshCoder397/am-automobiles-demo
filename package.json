@@ -1,0 +1,35 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "Private A. M. Automobiles catalogue demonstration",
+  "scripts": {
+    "test": "node tests/flows.mjs && node tests/check.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "webkit": "WEBKIT=1 node tests/flows.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "devDependencies": {
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3"
+  }
+}
