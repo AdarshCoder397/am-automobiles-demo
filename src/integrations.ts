@@ -1,33 +1,19 @@
-import { products, type Product } from './data'
-export interface Business {
-  name: string
-  region: string
-  address?: string
-  telephone?: string
-  email?: string
-  hours?: string
-}
+import { business, products, workshopServices, type Product, type WorkshopService } from './data'
+
 export interface ContentSource {
-  business: Business
+  business: typeof business
   catalogue: readonly Product[]
+  workshopServices: readonly WorkshopService[]
   gallery: readonly string[]
-  specifications: Record<string, Record<string, string>>
-}
-export const content: ContentSource = {
-  business: { name: 'A. M. Automobiles', region: 'Kolkata area' },
-  catalogue: products,
-  gallery: products.flatMap((p) => (p.image ? [p.image] : [])),
-  specifications: {},
 }
 
-// Local-only adapter. Deliberately accepts no contact details or form fields.
-interface DemoAdapter {
-  map: (business: Business) => string
-  simulate: (fail: boolean, complete: (success: boolean) => void) => number
-  track: (event: 'catalogue' | 'gallery') => void
+export const content: ContentSource = {
+  business,
+  catalogue: products,
+  workshopServices,
+  gallery: products.flatMap((p) => (p.image ? [p.image] : [])),
 }
-export const demo: DemoAdapter = {
-  map: () => 'Map pending address verification',
-  simulate: (fail, complete) => window.setTimeout(() => complete(!fail), 650),
-  track: () => {},
+
+export const localEnquiry = {
+  submit: (complete: () => void) => window.setTimeout(complete, 450),
 }
